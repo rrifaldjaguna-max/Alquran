@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qur'anul Huda — Versi 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f1e7; --card:#ffffff; --green:#1b5e43; --green2:#2e8b5f; --green-soft:#e3f1e9;
+  --gold:#b8860b; --gold-soft:#f6ecd2; --ink:#223028; --muted:#5c6b60; --line:#e4ddc9; --danger:#a33;
+}
+body.dark{ --bg:#0f1a15; --card:#172620; --green-soft:#1d3529; --gold-soft:#2c2614; --ink:#e7efe9; --muted:#9fb3a6; --line:#27392f; }
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);transition:background .3s,color .3s}
+body[data-font="small"]{font-size:14px}
+body[data-font="medium"]{font-size:16px}
+body[data-font="large"]{font-size:18px}
+.ar{font-family:'Amiri Quran',serif;direction:rtl;line-height:2.1;font-size:1.55em;color:var(--green)}
+header{position:sticky;top:0;z-index:50;background:var(--green);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.brand{display:flex;align-items:center;gap:10px;padding:12px 16px 8px}
+.brand svg{width:34px;height:34px}
+.brand b{font-size:1.12rem;letter-spacing:.3px}
+.brand small{display:block;font-weight:400;opacity:.85;font-size:.72rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding:6px 12px 10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+.navbtn{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:1px solid rgba(255,255,255,.25);color:#e9f5ee;border-radius:12px;padding:7px 12px;font-size:.72rem;cursor:pointer;font-family:inherit}
+.navbtn svg{width:20px;height:20px}
+.navbtn.active{background:#fff;color:var(--green);border-color:#fff;font-weight:700}
+main{max-width:760px;margin:0 auto;padding:16px 14px 90px}
+.view{display:none}
+.view.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.hero{background:linear-gradient(135deg,#1b5e43,#2e8b5f);color:#fff;border:none}
+.hero h1{font-size:1.45rem;margin-bottom:8px}
+.hero p{font-size:.9rem;line-height:1.6;opacity:.95}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--gold);color:#fff;border:none;border-radius:12px;padding:12px 18px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;width:100%;margin-top:12px;text-decoration:none}
+.btn.secondary{background:var(--green-soft);color:var(--green)}
+.btn svg{width:18px;height:18px}
+.grid4{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;transition:transform .15s}
+.qcard:hover{transform:translateY(-2px)}
+.qcard svg{width:28px;height:28px;margin-bottom:8px}
+.qcard b{display:block;font-size:.9rem}
+.qcard small{color:var(--muted);font-size:.72rem}
+.section-title{font-size:1.05rem;font-weight:800;margin:18px 4px 10px;display:flex;align-items:center;gap:8px}
+.section-title svg{width:20px;height:20px}
+input[type=text],select,textarea{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font-family:inherit;font-size:.9rem}
+.list-item{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:var(--card);margin-bottom:10px;cursor:pointer}
+.list-item .num{width:38px;height:38px;flex:0 0 38px;border-radius:50%;background:var(--green-soft);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.list-item .meta b{display:block;font-size:.92rem}
+.list-item .meta small{color:var(--muted);font-size:.74rem}
+.list-item .arname{margin-left:auto;font-size:1.1rem;color:var(--green)}
+.badge{display:inline-block;font-size:.68rem;padding:3px 9px;border-radius:99px;background:var(--gold-soft);color:var(--gold);font-weight:600;margin-left:6px}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--muted);font-size:.8rem;cursor:pointer;font-family:inherit}
+.chip.active{background:var(--green);color:#fff;border-color:var(--green);font-weight:700}
+.ayat{border-bottom:1px dashed var(--line);padding:14px 4px}
+.ayat .anum{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--green-soft);color:var(--green);align-items:center;justify-content:center;font-size:.75rem;font-weight:700;margin-bottom:6px}
+.ayat .tr{color:var(--muted);font-size:.86rem;line-height:1.7;margin-top:8px}
+.step{display:flex;gap:14px;margin-bottom:14px}
+.step .sn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem}
+.step b{display:block;margin-bottom:3px}
+.step p{color:var(--muted);font-size:.86rem;line-height:1.6}
+.doa-item{margin-bottom:16px}
+.doa-item h3{font-size:.95rem;margin-bottom:8px}
+.doa-item .ar{margin-bottom:6px}
+.doa-item .latin{font-style:italic;color:var(--muted);font-size:.84rem;margin-bottom:6px}
+.doa-item .id{font-size:.88rem;line-height:1.6}
+.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.set-row:last-child{border-bottom:none}
+.set-row b{display:block;font-size:.9rem}
+.set-row small{color:var(--muted);font-size:.74rem}
+.toggle{width:48px;height:26px;border-radius:99px;background:var(--line);border:none;cursor:pointer;position:relative;flex:0 0 48px}
+.toggle.on{background:var(--green)}
+.toggle::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}
+.toggle.on::after{left:25px}
+.timing-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;text-align:center}
+.timing-grid div{background:var(--bg);border-radius:12px;padding:10px 4px}
+.timing-grid small{display:block;color:var(--muted);font-size:.68rem}
+.timing-grid b{font-size:.85rem}
+#countdown{text-align:center;font-weight:800;color:var(--green);margin:10px 0 4px;font-size:1rem}
+.toast{position:fixed;left:14px;right:14px;bottom:86px;background:var(--green);color:#fff;padding:14px 16px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;z-index:99}
+.toast.show{display:block}
+.toast b{display:block;margin-bottom:3px}
+.toast small{opacity:.9}
+.back{background:none;border:none;color:var(--green);font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px}
+.audio-bar{display:flex;align-items:center;gap:12px;background:var(--green-soft);border-radius:14px;padding:12px 14px;margin-bottom:16px}
+.audio-bar svg{width:26px;height:26px;flex:0 0 26px}
+.audio-bar audio{flex:1;height:36px}
+.footer{text-align:center;color:var(--muted);font-size:.74rem;padding:22px 10px}
+.footer b{color:var(--green)}
+.result-empty{text-align:center;color:var(--muted);padding:30px 10px;font-size:.88rem}
+@media(max-width:520px){.timing-grid{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body data-font="medium">
+
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 48 48" fill="none"><path d="M8 10c6-3 14-3 20 1v28c-6-4-14-4-20-1V10z" fill="#fff" opacity=".95"/><path d="M28 11c4-2 8-2 12 0v27c-4-2-8-2-12 0" stroke="#ffd97a" stroke-width="2"/><path d="M13 17h10M13 22h10M13 27h7" stroke="#1b5e43" stroke-width="2" stroke-linecap="round"/></svg>
+    <div><b>Qur'anul Huda</b><small>Versi 1.0 &middot; RIFAL MODS</small></div>
+  </div>
+  <nav id="nav">
+    <button class="navbtn active" data-view="beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Beranda</button>
+    <button class="navbtn" data-view="surah"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4z"/><path d="M8 9h7M8 13h7"/></svg>Al-Qur'an</button>
+    <button class="navbtn" data-view="doa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3c3 4 7 6 7 11a7 7 0 11-14 0c0-5 4-7 7-11z"/></svg>Doa</button>
+    <button class="navbtn" data-view="sholat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-4h4v4"/></svg>Tata Sholat</button>
+    <button class="navbtn" data-view="cari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Cari</button>
+    <button class="navbtn" data-view="akun"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 5-6 8-6s7 2 8 6"/></svg>Akun</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ VIEW: BERANDA ============ -->
+  <section class="view active" id="view-beranda">
+    <div class="card hero">
+      <h1 id="greeting">Assalamu'alaikum</h1>
+      <p>Selamat datang di <b>Qur'anul Huda</b>, website belajar Al-Qur'an, doa harian, dan tata cara ibadah. Semoga menjadi amal jariyah dan kita semua selalu mendapat petunjuk-Nya.</p>
+      <p style="margin-top:10px">Bergabunglah bersama saluran kami agar developer semakin semangat mengembangkan website ini.</p>
+      <a class="btn" href="https://whatsapp.com/channel/0029VbE74MiATRSpm0q4SZ1r" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4-4.9-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.5.5c-.2.2-.3.4-.1.7.1.3.7 1.2 1.5 1.9 1.1 1 2 1.3 2.3 1.4.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4 0 .1 0 .7-.4 1.4z"/></svg>
+        JOIN SALURAN RIFAL MODS
+      </a>
+    </div>
+
+    <div class="card">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        Waktu Sholat Hari Ini
+      </div>
+      <div id="countdown">Memuat jadwal sholat…</div>
+      <div class="timing-grid" id="timingGrid"></div>
+      <p style="font-size:.72rem;color:var(--muted);margin-top:10px" id="lokasiInfo">Lokasi default: Surabaya, Indonesia. Jadwal diambil secara otomatis saat terhubung internet.</p>
+    </div>
+
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 4h16v16H4z"/></svg>
+      Menu Utama
+    </div>
+    <div class="grid4">
+      <div class="qcard" data-goto="surah">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4z"/></svg>
+        <b>Al-Qur'an</b><small>114 Surah + murottal</small>
+      </div>
+      <div class="qcard" data-goto="doa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 3c3 4 7 6 7 11a7 7 0 11-14 0c0-5 4-7 7-11z"/></svg>
+        <b>Doa Harian</b><small>Doa sehari-hari</small>
+      </div>
+      <div class="qcard" data-goto="sholat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg>
+        <b>Tata Sholat</b><small>Wudhu &amp; sholat</small>
+      </div>
+      <div class="qcard" data-goto="cari">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <b>Pencarian</b><small>Cari surah &amp; doa</small>
+      </div>
+    </div>
+
+    <div class="card" id="lastReadCard" style="display:none">
+      <b style="font-size:.9rem">Terakhir Dibaca</b>
+      <div class="list-item" id="lastReadItem" style="margin-top:10px;cursor:pointer"></div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: SURAH LIST ============ -->
+  <section class="view" id="view-surah">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 4h11a3 3 0 013 3v13H7a3 3 0 01-3-3V4z"/></svg>
+      Daftar Surah Al-Qur'an (114)
+    </div>
+    <input type="text" id="searchSurah" placeholder="Cari nama surah… mis. Al-Fatihah, Yasin, Ar-Rahman">
+    <div id="surahList" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ============ VIEW: SURAH DETAIL ============ -->
+  <section class="view" id="view-surah-detail">
+    <button class="back" onclick="go('surah')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      Kembali ke Daftar Surah
+    </button>
+    <div class="card" id="detailHead"></div>
+    <div class="audio-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M9 18V6l10-2v11"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="15" r="2"/></svg>
+      <audio id="audioSurah" controls></audio>
+    </div>
+    <div id="ayatList"></div>
+  </section>
+
+  <!-- ============ VIEW: DOA ============ -->
+  <section class="view" id="view-doa">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 3c3 4 7 6 7 11a7 7 0 11-14 0c0-5 4-7 7-11z"/></svg>
+      Kumpulan Doa Harian
+    </div>
+    <div class="chip-row" id="doaChips"></div>
+    <div id="doaList"></div>
+  </section>
+
+  <!-- ============ VIEW: SHOLAT ============ -->
+  <section class="view" id="view-sholat">
+    <div class="card">
+      <div class="section-title" style="margin-top:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg>
+        Tata Cara Wudhu
+      </div>
+      <div id="wudhuSteps"></div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-top:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M4 20h16M6 20V10l6-5 6 5v10"/></svg>
+        Tata Cara Sholat
+      </div>
+      <div id="sholatSteps"></div>
+    </div>
+    <div class="card">
+      <div class="section-title" style="margin-top:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M12 3l2 5 5 .5-3.8 3.3 1.2 5.2L12 14l-4.4 3 1.2-5.2L5 8.5 10 8z"/></svg>
+        Doa-doa dalam Sholat
+      </div>
+      <div id="sholatDoa"></div>
+    </div>
+  </section>
+
+  <!-- ============ VIEW: CARI ============ -->
+  <section class="view" id="view-cari">
+    <div class="section-title">
+      <svg viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      Pencarian
+    </div>
+    <input type="text" id="globalSearch" placeholder="Ketik kata kunci: surah, doa, atau topik…">
+    <div id="searchResults" style="margin-top:14px"></div>
+  </section>
+
+  <!-- ============ VIEW: AKUN ============ -->
+  <section class="view" id="view-akun">
+    <div class="card" style="text-align:center">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="1.6" style="margin:0 auto"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 5-6 8-6s7 2 8 6"/></svg>
+      <h2 style="margin:8px 0 2px" id="userNameDisplay">Pengguna</h2>
+      <small style="color:var(--muted)">Anggota Qur'anul Huda</small>
+      <input type="text" id="userNameInput" placeholder="Masukkan nama pengguna" style="margin-top:14px">
+      <button class="btn secondary" onclick="saveName()">Simpan Nama</button>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">Pengaturan</div>
+      <div class="set-row">
+        <div><b>Mode Gelap</b><small>Tema malam yang nyaman dibaca</small></div>
+        <button class="toggle" id="tglDark" onclick="toggleDark()"></button>
+      </div>
+      <div class="set-row">
+        <div><b>Ukuran Teks</b><small>Untuk kenyamanan membaca ayat</small></div>
+        <select id="fontSel" style="width:auto" onchange="setFont(this.value)">
+          <option value="small">Kecil</option>
+          <option value="medium" selected>Sedang</option>
+          <option value="large">Besar</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <div><b>Qori Murottal</b><small>Pilihan suara pembaca Al-Qur'an</small></div>
+        <select id="reciterSel" style="width:auto" onchange="setReciter(this.value)">
+          <option value="ar.alafasy">Misyari Alafasy</option>
+          <option value="ar.abdulbasitmurattal">Abdul Basit</option>
+          <option value="ar.husarymujawwad">Al-Husary</option>
+        </select>
+      </div>
+      <div class="set-row">
+        <div><b>Alarm Waktu Sholat</b><small>Pengingat otomatis saat waktu sholat masuk (aktif selama halaman terbuka)</small></div>
+        <button class="toggle" id="tglAlarm" onclick="toggleAlarm()"></button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title" style="margin-top:0">Tentang Developer</div>
+      <div class="set-row">
+        <div><b>Pengembang</b><small>RIFAL MODS</small></div>
+      </div>
+      <div class="set-row">
+        <div><b>Versi Aplikasi</b><small>Qur'anul Huda Versi 1.0</small></div>
+      </div>
+      <div class="set-row">
+        <div><b>Saluran Resmi</b><small>Dukung developer agar terus berkembang</small></div>
+      </div>
+      <a class="btn" href="https://whatsapp.com/channel/0029VbE74MiATRSpm0q4SZ1r" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2z"/></svg>
+        BUKA SALURAN WHATSAPP
+      </a>
+      <p style="font-size:.74rem;color:var(--muted);margin-top:12px;line-height:1.6">
+        Semoga setiap halaman yang dibaca menjadi ilmu bermanfaat dan amal jariyah bagi kita semua. Jazakumullah khairan katsiran.
+      </p>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast">
+  <b id="toastTitle">Waktu Sholat</b>
+  <small id="toastMsg">Telat masuk.</small>
+</div>
+
+<footer class="footer">
+  <b>Qur'anul Huda</b> &middot; Versi 1.0 &middot; Dikembangkan oleh <b>RIFAL MODS</b><br>
+  Assalamu'alaikum warahmatullahi wabarakatuh
+</footer>
+
+<script>
+/* ============================================================
+   DATA: DAFTAR 114 SURAH
+   format: [nomor, nama arab, nama latin, arti, jumlah ayat, jenis]
+   jenis: M = Makkiyah, D = Madaniyah
+============================================================ */
+const SURAH = [
+[1,"الفاتحة","Al-Fatihah","Pembukaan",7,"M"],
+[2,"البقرة","Al-Baqarah","Sapi Betina",286,"D"],
+[3,"آل عمران","Ali Imran","Keluarga Imran",200,"D"],
+[4,"النساء","An-Nisa'","Wanita",176,"D"],
+[5,"المائدة","Al-Ma'idah","Hidangan",120,"D"],
+[6,"الأنعام","Al-An'am","Binatang Ternak",165,"M"],
+[7,"الأعراف","Al-A'raf","Tempat Tinggi",206,"M"],
+[8,"الأنفال","Al-Anfal","Harta Rampasan Perang",75,"D"],
+[9,"التوبة","At-Taubah","Pengampunan",129,"D"],
+[10,"يونس","Yunus","Nabi Yunus",109,"M"],
+[11,"هود","Hud","Nabi Hud",123,"M"],
+[12,"يوسف","Yusuf","Nabi Yusuf",111,"M"],
+[13,"الرعد","Ar-Ra'd","Guruh",43,"D"],
+[14,"إبراهيم","Ibrahim","Nabi Ibrahim",52,"M"],
+[15,"الحجر","Al-Hijr","Batu",99,"M"],
+[16,"النحل","An-Nahl","Lebah",128,"M"],
+[17,"الإسراء","Al-Isra'","Perjalanan Malam",111,"M"],
+[18,"الكهف","Al-Kahf","Gua",110,"M"],
+[19,"مريم","Maryam","Maryam",98,"M"],
+[20,"طه","Ta-Ha","Huruf Ta-Ha",135,"M"],
+[21,"الأنبياء","Al-Anbiya'","Para Nabi",112,"M"],
+[22,"الحج","Al-Hajj","Ibadah Haji",78,"D"],
+[23,"المؤمنون","Al-Mu'minun","Orang Mukmin",118,"M"],
+[24,"النور","An-Nur","Cahaya",64,"D"],
+[25,"الفرقان","Al-Furqan","Pembeda",77,"M"],
+[26,"الشعراء","Ash-Shu'ara'","Para Penyair",227,"M"],
+[27,"النمل","An-Naml","Semut",93,"M"],
+[28,"القصص","Al-Qasas","Kisah-Kisah",88,"M"],
+[29,"العنكبوت","Al-'Ankabut","Laba-Laba",69,"M"],
+[30,"الروم","Ar-Rum","Bangsa Romawi",60,"M"],
+[31,"لقمان","Luqman","Nabi Luqman",34,"M"],
+[32,"السجدة","As-Sajdah","Sujud",30,"M"],
+[33,"الأحزاب","Al-Ahzab","Golongan-Golongan",73,"D"],
+[34,"سبأ","Saba'","Kaum Saba'",54,"M"],
+[35,"فاطر","Fatir","Pencipta",45,"M"],
+[36,"يس","Ya-Sin","Huruf Ya-Sin",83,"M"],
+[37,"الصافات","As-Saffat","Yang Berbaris",182,"M"],
+[38,"ص","Sad","Huruf Sad",88,"M"],
+[39,"الزمر","Az-Zumar","Kelompok-Kelompok",75,"M"],
+[40,"غافر","Ghafir","Yang Mengampuni",85,"M"],
+[41,"فصلت","Fussilat","Yang Dijelaskan",54,"M"],
+[42,"الشورى","Ash-Shura","Musyawarah",53,"M"],
+[43,"الزخرف","Az-Zukhruf","Perhiasan",89,"M"],
+[44,"الدخان","Ad-Dukhan","Kabut",59,"M"],
+[45,"الجاثية","Al-Jathiyah","Berlutut",37,"M"],
+[46,"الأحقاف","Al-Ahqaf","Bukit Pasir",35,"M"],
+[47,"محمد","Muhammad","Nabi Muhammad",38,"D"],
+[48,"الفتح","Al-Fath","Kemenangan",29,"D"],
+[49,"الحجرات","Al-Hujurat","Kamar-Kamar",18,"D"],
+[50,"ق","Qaf","Huruf Qaf",45,"M"],
+[51,"الذاريات","Adh-Dhariyat","Angin Yang Menerbangkan",60,"M"],
+[52,"الطور","At-Tur","Gunung",49,"M"],
+[53,"النجم","An-Najm","Bintang",62,"M"],
+[54,"القمر","Al-Qamar","Bulan",55,"M"],
+[55,"الرحمن","Ar-Rahman","Yang Maha Pengasih",78,"D"],
+[56,"الواقعة","Al-Waqi'ah","Hari Kiamat",96,"M"],
+[57,"الحديد","Al-Hadid","Besi",29,"D"],
+[58,"المجادلة","Al-Mujadilah","Wanita Yang Berdebat",22,"D"],
+[59,"الحشر","Al-Hashr","Pengusiran",24,"D"],
+[60,"الممتحنة","Al-Mumtahanah","Wanita Yang Diuji",13,"D"],
+[61,"الصف","As-Saff","Barisan",14,"D"],
+[62,"الجمعة","Al-Jumu'ah","Jumat",11,"D"],
+[63,"المنافقون","Al-Munafiqun","Orang Munafik",11,"D"],
+[64,"التغابن","At-Taghabun","Hari Penyesalan",18,"D"],
+[65,"الطلاق","At-Talaq","Cerai",12,"D"],
+[66,"التحريم","At-Tahrim","Pengharaman",12,"D"],
+[67,"الملك","Al-Mulk","Kerajaan",30,"M"],
+[68,"القلم","Al-Qalam","Pena",52,"M"],
+[69,"الحاقة","Al-Haqqah","Hari Kebenaran",52,"M"],
+[70,"المعارج","Al-Ma'arij","Tempat Naik",44,"M"],
+[71,"نوح","Nuh","Nabi Nuh",28,"M"],
+[72,"الجن","Al-Jinn","Bangsa Jin",28,"M"],
+[73,"المزمل","Al-Muzzammil","Yang Berselimut",20,"M"],
+[74,"المدثر","Al-Muddaththir","Yang Berkemul",56,"M"],
+[75,"القيامة","Al-Qiyamah","Hari Kebangkitan",40,"M"],
+[76,"الإنسان","Al-Insan","Manusia",31,"D"],
+[77,"المرسلات","Al-Mursalat","Malaikat Yang Diutus",50,"M"],
+[78,"النبأ","An-Naba'","Berita Besar",40,"M"],
+[79,"النازعات","An-Nazi'at","Malaikat Yang Mencabut",46,"M"],
+[80,"عبس","'Abasa","Bermuka Masam",42,"M"],
+[81,"التكوير","At-Takwir","Menggulung",29,"M"],
+[82,"الانفطار","Al-Infitar","Terbelah",19,"M"],
+[83,"المطففين","Al-Mutaffifin","Yang Curang Takaran",36,"M"],
+[84,"الانشقاق","Al-Inshiqaq","Terbelah Terbuka",25,"M"],
+[85,"البروج","Al-Buruj","Bintang-Bintang Besar",22,"M"],
+[86,"الطارق","At-Tariq","Yang Datang di Malam",17,"M"],
+[87,"الأعلى","Al-A'la","Yang Paling Tinggi",19,"M"],
+[88,"الغاشية","Al-Ghashiyah","Peristiwa Dahsyat",26,"M"],
+[89,"الفجر","Al-Fajr","Fajar",30,"M"],
+[90,"البلد","Al-Balad","Negeri",20,"M"],
+[91,"الشمس","Ash-Shams","Matahari",15,"M"],
+[92,"الليل","Al-Lail","Malam",21,"M"],
+[93,"الضحى","Ad-Duha","Waktu Dhuha",11,"M"],
+[94,"الشرح","Ash-Sharh","Lapang Dada",8,"M"],
+[95,"التين","At-Tin","Buah Tin",8,"M"],
+[96,"العلق","Al-'Alaq","Gumpalan Darah",19,"M"],
+[97,"القدر","Al-Qadr","Lailatul Qadar",5,"M"],
+[98,"البينة","Al-Bayyinah","Bukti Nyata",8,"D"],
+[99,"الزلزلة","Az-Zalzalah","Kegoncangan",8,"D"],
+[100,"العاديات","Al-'Adiyat","Kuda Yang Berlari Kencang",11,"M"],
+[101,"القارعة","Al-Qari'ah","Hari Kiamat",11,"M"],
+[102,"التكاثر","At-Takathur","Banyak-Banyak",8,"M"],
+[103,"العصر","Al-'Asr","Masa",3,"M"],
+[104,"الهمزة","Al-Humazah","Penggunjing",9,"M"],
+[105,"الفيل","Al-Fil","Gajah",5,"M"],
+[106,"قريش","Quraysh","Suku Quraysh",4,"M"],
+[107,"الماعون","Al-Ma'un","Barang Berguna",7,"M"],
+[108,"الكوثر","Al-Kawthar","Nikmat Banyak",3,"M"],
+[109,"الكافرون","Al-Kafirun","Orang-Orang Kafir",6,"M"],
+[110,"النصر","An-Nasr","Pertolongan",3,"D"],
+[111,"المسد","Al-Masad","Serat Kawat",5,"M"],
+[112,"الإخلاص","Al-Ikhlas","Ikhlas",4,"M"],
+[113,"الفلق","Al-Falaq","Fajar",5,"M"],
+[114,"الناس","An-Nas","Manusia",6,"M"]
+];
+
+/* ============================================================
+   DATA: DOA-DOA HARIAN
+   {c: kategori, t: judul, a: arab, l: latin, i: terjemahan}
+============================================================ */
+const DOA = [
+{c:"Sehari-hari",t:"Doa Bangun Tidur",a:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",l:"Alhamdulillahil ladzi ahyaana ba'da maa amaataana wa ilaihin nusyur",i:"Segala puji bagi Allah yang menghidupkan kami setelah mematikan kami, dan kepada-Nya kami dibangkitkan."},
+{c:"Sehari-hari",t:"Doa Sebelum Tidur",a:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",l:"Bismika Allahumma amutu wa ahya",i:"Dengan nama-Mu ya Allah, aku mati dan aku hidup."},
+{c:"Sehari-hari",t:"Doa Sebelum Makan",a:"بِسْمِ اللَّهِ",l:"Bismillah",i:"Dengan nama Allah (aku mulai makan)."},
+{c:"Sehari-hari",t:"Doa Sesudah Makan",a:"الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",l:"Alhamdulillahil ladzi ath'amani hadza wa rozaqanihi min ghairi hauli minni wa la quwwah",i:"Segala puji bagi Allah yang memberi aku makan ini dan memberi rezeki kepadanya tanpa daya dan kekuatan dariku."},
+{c:"Sehari-hari",t:"Doa Masuk Rumah",a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ الْمَوْلِجِ وَخَيْرَ الْمَخْرَجِ بِبِسْمِ اللَّهِ وَلَجْنَا وَبِبِسْمِ اللَّهِ خَرَجْنَا وَعَلَى اللَّهِ رَبِّنَا تَوَكَّلْنَا",l:"Allahumma inni as-aluka khoiral mauliji wa khoiral makhroji, bismillahi walajna wa bismillahi kharajna wa 'alallahi rabbina tawakkalna",i:"Ya Allah, aku memohon kepada-Mu sebaik tempat masuk dan sebaik tempat keluar. Dengan nama Allah kami masuk, dengan nama Allah kami keluar, dan kepada Allah Tuhan kami kami bertawakal."},
+{c:"Sehari-hari",t:"Doa Keluar Rumah",a:"بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",l:"Bismillahi tawakkaltu 'alallahi wa la haula wa la quwwata illa billah",i:"Dengan nama Allah, aku bertawakal kepada Allah, dan tidak ada daya serta upaya kecuali dengan Allah."},
+{c:"Sehari-hari",t:"Doa Masuk Kamar Mandi",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",l:"Allahumma inni a'udzubika minal khubutsi wal khabaits",i:"Ya Allah, aku berlindung kepada-Mu dari setan jantan dan setan betina."},
+{c:"Sehari-hari",t:"Doa Keluar Kamar Mandi",a:"غُفْرَانَكَ",l:"Ghufranaka",i:"Ya Allah, aku mohon ampunan-Mu."},
+{c:"Sehari-hari",t:"Doa Sebelum Belajar",a:"رَبِّ زِدْنِي عِلْمًا وَهَبْ لِي حِكْمَةً وَأَلْحِقْنِي بِالصَّالِحِينَ",l:"Rabbii zidnii 'ilmaa wa hablii hukmataw wa alhiqnii bish shalihiin",i:"Ya Tuhanku, tambahkanlah ilmu kepadaku, anugerahkanlah hikmah kepadaku, dan sambungkanlah aku dengan orang-orang saleh."},
+{c:"Sehari-hari",t:"Doa Sesudah Belajar",a:"اللَّهُمَّ انْفَعْنِي بِمَا عَلَّمْتَنِي وَعَلِّمْنِي مَا يَنْفَعُنِي وَزِدْنِي عِلْمًا",l:"Allahumman fa'anni bima 'allamtani wa 'allimni maa yanfa'uni wa zidnii 'ilmaa",i:"Ya Allah, manfaatkanlah aku dengan apa yang Engkau ajarkan kepadaku, ajarkanlah aku apa yang bermanfaat bagiku, dan tambahkanlah ilmu kepadaku."},
+{c:"Sehari-hari",t:"Doa Mendengar Petir",a:"اللَّهُمَّ لَا تَقْتُلْنَا بِغَضَبِكَ وَلَا تُهْلِكْنَا بِعَذَابِكَ وَعَافِنَا قَبْلَ ذَلِكَ",l:"Allahumma la taqtulna bi ghadhabika wa la tuhlikna bi 'adzaabika wa 'afina qabla dzaalik",i:"Ya Allah, janganlah bunuh kami dengan kemurkaan-Mu, jangan pula binasakan kami dengan azab-Mu, dan selamatkanlah kami sebelum itu."},
+{c:"Sehari-hari",t:"Doa Saat Bersin",a:"يَرْحَمُكُمُ اللَّهُ",l:"Yarhamukumullah",i:"(Ucapan orang yang mendengar bersin) Semoga Allah merahmati kalian."},
+{c:"Sehari-hari",t:"Doa Saat Berpuasa (Sahur)",a:"نَوَيْتُ صَوْمَ غَدٍ مِنْ شَهْرِ رَمَضَانَ فَرْضًا لِلَّهِ تَعَالَى",l:"Nawaitu shauma ghadin min syahri Ramadhani fardhan lillahi ta'ala",i:"Aku niat puasa esok hari di bulan Ramadhan, fardhu karena Allah Ta'ala."},
+{c:"Sehari-hari",t:"Doa Berbuka Puasa",a:"اللَّهُمَّ لَكَ صُمْتُ وَبِكَ آمَنْتُ وَعَلَى رِزْقِكَ أَفْطَرْتُ",l:"Allahumma laka sumtu wa bika amantu wa 'ala rizqika aftartu",i:"Ya Allah, kepada-Mu aku berpuasa, kepada-Mu aku beriman, dan dengan rezeki-Mu aku berbuka."},
+{c:"Ibadah",t:"Doa Masuk Masjid",a:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",l:"Allahummaf tah li abwaba rohmatik",i:"Ya Allah, bukakanlah untukku pintu-pintu rahmat-Mu."},
+{c:"Ibadah",t:"Doa Keluar Masjid",a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",l:"Allahumma inni as-aluka min fadhlik",i:"Ya Allah, sesungguhnya aku memohon kepada-Mu sebagian dari karunia-Mu."},
+{c:"Ibadah",t:"Doa Setelah Sholat Fardhu",a:"أَسْتَغْفِرُ اللَّهَ (3×) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",l:"Astaghfirullah (3x). Allahumma antas salaamu wa minkas salaam, tabarakta ya dzal jalaali wal ikraam",i:"Aku mohon ampun kepada Allah (3x). Ya Allah, Engkau adalah Zat yang memberi keselamatan, dan dari-Mulah keselamatan. Mahasa Engkau, wahai Zat yang memiliki keagungan dan kemuliaan."},
+{c:"Ibadah",t:"Doa Antara Adzan dan Iqomah",a:"اللَّهُمَّ رَبَّ هَذِهِ الدَّعْوَةِ التَّامَّةِ وَالصَّلَاةِ الْقَائِمَةِ آتِ مُحَمَّدًا الْوَسِيلَةَ وَالْفَضِيلَةَ وَابْعَثْهُ مَقَامًا مَحْمُودًا الَّذِي وَعَدْتَهُ",l:"Allahumma robba hadzihid da'watit tammah, wash shalatil qaaimah, ati Muhammadanil wasiilata wal fadhiilah, wa'bi'hu maqomam mahmudanil ladzi wa'attah",i:"Ya Allah, Tuhan seruan yang sempurna ini dan sholat yang didirikan ini, berikanlah Muhammad wasilah dan keutamaan, dan bangkitkanlah beliau pada kedudukan yang terpuji yang telah Engkau janjikan."},
+{c:"Ibadah",t:"Doa Qunut (Wajit)",a:"اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ وَعَافِنِي فِيمَنْ عَافَيْتَ وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ وَبَارِكْ لِي فِيمَا أَعْطَيْتَ وَقِنِي شَرَّ مَا قَضَيْتَ",l:"Allahumma hdinii fiiman hadait, wa 'aafinii fiiman 'afait, wa tawallani fiiman tawallait, wa baarik lii fiimaa a'thait, wa qinii syarra maa qadhait",i:"Ya Allah, berilah aku petunjuk seperti orang yang Engkau petunjuk, beri aku keafiaan seperti orang yang Engkau afiatkan, peliharalah aku seperti orang yang Engkau pelihara, berkahilah padaku apa yang Engkau berikan, dan lindungilah aku dari keburukan yang Engkau tetapkan."},
+{c:"Keluarga",t:"Doa untuk Kedua Orang Tua",a:"رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",l:"Rabbir hamhuma kama rabbayaani shaghiiraa",i:"Ya Tuhanku, sayangilah keduanya sebagaimana mereka mendidikku sejak kecil."},
+{c:"Keluarga",t:"Doa untuk Ibu dan Ayah",a:"اللَّهُمَّ اغْفِرْ لِي وَلِوَالِدَيَّ وَارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",l:"Allahummaghfir lii wa liwaalidayya warhamhuma kama rabbayaani shaghiiraa",i:"Ya Allah, ampunilah dosaku dan dosa kedua orang tuaku, sayangilah keduanya sebagaimana mereka mendidikku sejak kecil."},
+{c:"Keluarga",t:"Doa untuk Anak dan Keluarga",a:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",l:"Rabbana hablana min azwajinaa wa dzurriyyatinaa qurrata a'yunin waj'alnaa lil muttaqiina imaamaa",i:"Ya Tuhan kami, anugerahkanlah kepada kami pasangan dan keturunan kami sebagai penyejuk hati, dan jadikanlah kami pemimpin bagi orang-orang bertakwa."},
+{c:"Keluarga",t:"Doa Memohon Keturunan Saleh",a:"رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ",l:"Rabbii hablii minash shalihiin",i:"Ya Tuhanku, anugerahkanlah aku (keturunan) termasuk orang-orang saleh."},
+{c:"Kesulitan",t:"Doa Saat Susah dan Sedih",a:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",l:"La ilaha illa anta subhanaka inni kuntu minaz zalimin",i:"Tidak ada Tuhan selain Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang yang zalim."},
+{c:"Kesulitan",t:"Doa Memohon Pertolongan Allah",a:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",l:"Ya Hayyu ya Qayyum birahmatika astaghiits",i:"Wahai Zat Yang Hidup, Zat Yang Kekal, dengan rahmat-Mu aku memohon pertolongan."},
+{c:"Kesulitan",t:"Doa Terlilit Hutang",a:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",l:"Allahummakfinii bihalalika 'an haraamik wa aghnini bifadhlika 'amman siwaak",i:"Ya Allah, cukupkanlah aku dengan yang halal sehingga aku tidak memerlukan yang haram, dan cukupkanlah aku dengan karunia-Mu sehingga aku tidak bergantung kepada selain-Mu."},
+{c:"Kesulitan",t:"Doa Ketika Cemas dan Gelisah",a:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ وَالْعَجْزِ وَالْكَسَلِ وَالْبُخْلِ وَالْجُبْنِ وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",l:"Allahumma inni a'udhubika minal hammi wal hazan, wal 'ajzi wal kasal, wal bukhli wal jubna, wadhala'id daini wa ghalabatir rijal",i:"Ya Allah, aku berlindung kepada-Mu dari kesedihan, kesusahan, kelemahan, kemalasan, kekikiran, pengecut, beratnya hutang, dan kekuasaan orang lain atas diriku."},
+{c:"Kesulitan",t:"Doa Saat Sakit",a:"أَعُوذُ بِالْعِزَّةِ وَالْقُدْرَةِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",l:"A'udzul 'izzati wal qudrat min syarri maa ajidu wa uhaadzir",i:"Aku berlindung dengan kejayaan dan kekuasaan Allah dari keburukan yang kuringgap dan khawatirkan."},
+{c:"Kesulitan",t:"Doa Menjenguk Orang Sakit",a:"أَسْأَلُ اللَّهَ الْعَظِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفِيَكَ",l:"As-alullahal 'aziima rabbal 'arsyil 'aziimi an yasyfiyak",i:"Aku memohon kepada Allah Yang Maha Agung, Tuhan 'Arsy yang agung, agar Dia menyembuhkanmu."},
+{c:"Perjalanan",t:"Doa Bepergian (Perjalanan Jauh)",a:"اللَّهُمَّ هَوِّنْ عَلَيْنَا هَذَا السَّفَرَ وَاطْوِ عَنَّا بُعْدَهُ",l:"Allahumma hawwin 'alainaa hadzassafar wat-hwi 'annaa bu'dah",i:"Ya Allah, mudahkanlah perjalanan ini bagi kami dan dekatkanlah jaraknya."},
+{c:"Perjalanan",t:"Doa Naik Kendaraan",a:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",l:"Subhanal ladzii sakhkhara lanaa hadzaa wa maa kunnaa lahuu muqriniina wa innaa ilaa rabbinaa lamunqalibuun",i:"Maha Suci Allah yang telah menundukkan ini kepada kami, dan kami tidak akan mampu menaklukkannya. Sesungguhnya kami akan kembali kepada Tuhan kami."},
+{c:"Perjalanan",t:"Doa Memohon Keselamatan di Perjalanan",a:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",l:"Rabbanaa aatinaa fiddunyaa hasanah wa fil aakhirati hasanah wa qinaa 'adzaaban naar",i:"Ya Tuhan kami, berilah kami kebaikan di dunia dan kebaikan di akhirat, dan lindungilah kami dari azab neraka."},
+{c:"Ilmu & Rezeki",t:"Doa Memohon Ilmu yang Bermanfaat",a:"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا وَرِزْقًا طَيِّبًا وَعَمَلًا مُتَقَبَّلًا",l:"Allahumma inni as-aluka 'ilman naafi'an wa rizqan thayyiban wa 'amalan mutaqabbalaa",i:"Ya Allah, aku memohon kepada-Mu ilmu yang bermanfaat, rezeki yang baik, dan amal yang diterima."},
+{c:"Ilmu & Rezeki",t:"Doa Memohon Rezeki Halal",a:"اللَّهُمَّ ارْزُقْنِي رِزْقًا حَلَالًا طَيِّبًا وَارْزُقْنِي فِيهِ الْبَرَكَةَ",l:"Allahumurzuqnii rizqan halalan thayyib warzuqnii fihil barakah",i:"Ya Allah, berikanlah aku rezeki yang halal dan baik, serta berikan keberkahan di dalamnya."},
+{c:"Ilmu & Rezeki",t:"Doa Memohon Syafaat Nabi",a:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ وَاجْعَلْ لِي عِنْدَكَ شَفَاعَةَ مُحَمَّدٍ يَوْمَ الْقِيَامَةِ",l:"Allahumma shalli 'ala Muhammadin wa aali Muhammad, waj'al lii 'indaka syafaa'ata Muhammadin yaumal qiyaamah",i:"Ya Allah, limpahkanlah sholawat atas Muhammad dan keluarganya, dan tetapkanlah bagiku syafaat Muhammad di sisi-Mu pada hari kiamat."},
+{c:"Ilmu & Rezeki",t:"Doa Memohon Perlindungan Akhirat",a:"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ",l:"Rabbanaa la tuzigh quluubanaa ba'da idz hadaitanaa wa hablanaa min ladunka rohmatan innaka antal wahhab",i:"Ya Tuhan kami, janganlah engkau jadikan hati kami condong (kekufuran) setelah Engkau beri petunjuk, dan anugerahkanlah kepada kami rahmat dari sisi-Mu. Sungguh Engkaulah Maha Pemberi."},
+{c:"Ilmu & Rezeki",t:"Doa untuk Sesama Muslim",a:"اللَّهُمَّ اغْفِرْ لِلْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ وَالْمُسْلِمِينَ وَالْمُسْلِمَاتِ الْأَحْيَاءِ مِنْهُمْ وَالْأَمْوَاتِ",l:"Allahummaghfir lil mu'miniina wal mu'minaat wal muslimiina wal muslimaat, al ahyaa-i minhum wal amwaat",i:"Ya Allah, ampunilah orang mukmin dan mukminat, muslim dan muslimat, yang hidup maupun yang mati."},
+{c:"Ilmu & Rezeki",t:"Doa Nabi Yunus (di Perut Ikan)",a:"لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",l:"La ilaha illa anta subhanaka inni kuntu minaz zalimin",i:"Tidak ada Tuhan selain Engkau, Maha Suci Engkau, sesungguhnya aku termasuk orang yang zalim. (Doa ini tidak dimajukan bagi seorang muslim yang membacanya untuk sesuatu hajat melainkan Allah kabulkan)."},
+{c:"Ilmu & Rezeki",t:"Doa Memohon Kebaikan Lidah dan Hati",a:"اللَّهُمَّ أَصْلِحْ لِي دِينِي وَدُنْيَايَ وَأَصْلِحْ لِي قَلْبِي وَلِسَانِي وَاجْعَلْ أَثَرِي صَالِحًا",l:"Allahumma aslih li diinii wa dunyaaya wa aslih lii qalbi wa lisani waj'al atsari shaalihaa",i:"Ya Allah, perbaikilah agamaku dan urusan duniaku, perbaikilah hatiku dan lisanku, dan jadikanlah jejakku baik."}
+];
+
+/* ============================================================
+   DATA: TATA WUDHU & SHOLAT
+============================================================ */
+const WUDHU = [
+{t:"Niat dalam hati",p:"Niat wudhu tidak diucapkan dengan lisan, cukup di hati: \"Aku niat wudhu karena Allah Ta'ala.\""},
+{t:"Membaca Basmalah",p:"Ucapkan Bismillahirrahmanirrahim sebelum memulai membersihkan anggota wudhu."},
+{t:"Mencuci tangan tiga kali",p:"Cuci kedua telapak tangan hingga pergelangan tangan sebanyak tiga kali, sela-sela jari dibereskan."},
+{t:"Berkumur tiga kali",p:"Masukkan air ke mulut, kumur dengan kuat sebanyak tiga kali, dan keluarkan airnya."},
+{t:"Membersihkan hidung tiga kali",p:"Hirup air ke hidung dengan diisip dengan tangan kanan sebanyak tiga kali, lalu keringkan menggunakan tangan kiri."},
+{t:"Mencuci wajah tiga kali",p:"Basuh seluruh wajah dari garis rambut dahi hingga dagu, dan dari telinga kiri ke telinga kanan, sebanyak tiga kali."},
+{t:"Mencuci tangan hingga siku tiga kali",p:"Cuci tangan kanan sampai siku tiga kali, lalu tangan kiri demikian juga. Sela-sela jari dan bagian dalam siku dibasahi."},
+{t:"Mengusap kepala dan telinga",p:"Basahi tangan, lalu usap kepala dari depan ke belakang dan kembali ke depan sekali. Lalu usap telinga bagian luar dan dalam dengan jari telunjuk, dan daun telinga dengan ibu jari."},
+{t:"Mencuci kaki hingga mata kaki tiga kali",p:"Cuci kaki kanan hingga mata kaki tiga kali, lalu kaki kiri demikian juga. Sela-sela jari kaki diberikan air."},
+{t:"Doa sesudah wudhu",p:"Ucapkan: Ashhadu an la ilaha illallah wahdahu la syarikalah, wa ashhadu anna Muhammadan abduhu wa rasuluh. Lalu baca doa: Allahumma ij'alni minat tawwabina waj'alni minal mutathohhirin. Setelah itu disunnahkan membaca Surat Al-Fatihah atau Ayat Kursi."}
+];
+
+const SHOLAT_STEPS = [
+{t:"Niat di hati",p:"Tentukan niat sesuai sholat yang dikerjakan, misalnya: \"Aku niat sholat Fardhu Subuh dua rakaat karena Allah Ta'ala.\" Niat cukup dalam hati, tidak perlu dilantunkan lisan."},
+{t:"Takbiratul Ihram",p:"Angkat kedua tangan sejajar telinga (atau bahu), lalu ucapkan takbir: Allahu Akbar. Setelah ini semua hal yang membatalkan sholat telah terlarang."},
+{t:"Membaca Doa Iftitah",p:"Baca doa iftitah setelah takbir, kemudian membaca Ta'awudz (A'udzubillah…) dan Basmalah."},
+{t:"Membaca Surat Al-Fatihah",p:"Baca Al-Fatihah pada setiap rakaat. Setelah itu pada rakaat pertama ditambah satu surah (misalnya Surat Al-Ikhlas) atau beberapa ayat."},
+{t:"Ruku'",p:"Ruku dengan tulang punggung rata, tangan memegang lutut, kepala tenang. Ucapkan Subhana Rabbiyal 'adzimi wa bihamdih tiga kali."},
+{t:"I'tidal",p:"Berdiri tegak dari ruku, mengangkat tangan sebentar, mengucapkan Sami'allahu liman hamidih, lalu Rabbana walakal hamd."},
+{t:"Sujud pertama",p:"Sujud dengan tujuh anggota: dua telapak tangan, dua lutut, dua ujung kaki, dan dahi serta hidung. Ucapkan Subhana Rabbiyal a'la wa bihamdih tiga kali."},
+{t:"Duduk di antara dua sujud",p:"Bangkit dari sujud dan duduk sejenak dengan tenang, ucapkan: Allahummaghfir li warhamni wajburni warzuqni."},
+{t:"Sujud kedua",p:"Kembali suud kedua kalinya dengan bacaan yang sama seperti sujud pertama."},
+{t:"Rakaat kedua dan seterusnya",p:"Bangkit berdiri untuk rakaat berikutnya dengan bertakbir. Pada rakaat kedua baca Al-Fatihah dan satu surah lagi."},
+{t:"Tasyahhud akhir",p:"Pada rakaat terakhir duduk di tasyahhud, baca tasyahhud, sholawat atas Nabi Muhammad, lalu memohon perlindungan dari empat hal."},
+{t:"Salam",p:"Mengucapkan Assalamu 'alaikum warahmatullah ke arah kanan, lalu ke kiri. Sholat selesai, diikuti bacaan setelah sholat dan doa."}
+];
+
+const SHOLAT_DOA = [
+{t:"Doa Iftitah",a:"اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ",i:"Ya Allah, jauhkanlah aku dari kesalahanku sebagaimana Engkau jauhkan timur dan barat."},
+{t:"Bacaan Ruku'",a:"سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ",i:"Maha Suci Tuhanku Yang Maha Agung dan dengan memuji-Nya (diucapkan 3 kali)."},
+{t:"Bacaan I'tidal",a:"سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ رَبَّنَا وَلَكَ الْحَمْدُ",i:"Allah mendengar orang yang memuji-Nya. Ya Tuhan kami, hanya kepada-Mu segala puji."},
+{t:"Bacaan Sujud",a:"سُبْحَانَ رَبِّيَ الْأَعْلَى وَبِحَمْدِهِ",i:"Maha Suci Tuhanku Yang Maha Tinggi dan dengan memuji-Nya (diucapkan 3 kali)."},
+{t:"Tasyahhud Awal dan Akhir",a:"التحيات لله والصلوات والطيبات، السلام عليك أيها النبي ورحمة الله وبركاته، السلام علينا وعلى عباد الله الصالحين، أشهد أن لا إله إلا الله وحده لا شريك له، وأشهد أن محمداً عبده ورسوله",i:"Semua penghormatan, sholat, dan kebaikan hanya milik Allah. Keselamatan atasmu wahai Nabi dan rahmat Allah beserta berkahnya. Keselamatan atas kami dan atas hamba-hamba Allah yang saleh. Aku bersaksi tiada Tuhan selain Allah yang Maha Esa, tidak ada sekutu bagi-Nya, dan aku bersaksi Muhammad adalah hamba dan utusan-Nya."},
+{t:"Sholawat atas Nabi",a:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",i:"Ya Allah, berikanlah sholawat kepada Muhammad dan keluarganya sebagaimana Engkau berikan sholawat kepada Ibrahim dan keluarganya. Sesungguhnya Engkau Maha Terpuji lagi Maha Mulia."},
+{t:"Bacaan Salam",a:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ",i:"Keselamatan semoga tercurah atas kalian dan rahmat Allah (dibalikkan ke bahu kanan lalu kiri)."}
+];
+
+/* ============================================================
+   STATE & ROUTER
+============================================================ */
+const settings = JSON.parse(localStorage.getItem("qh-settings")||"{}");
+settings.reciter = settings.reciter || "ar.alafasy";
+settings.alarm = settings.alarm || false;
+settings.dark = settings.dark || false;
+settings.font = settings.font || "medium";
+
+function saveSettings(){ localStorage.setItem("qh-settings", JSON.stringify(settings)); }
+
+document.querySelectorAll(".navbtn").forEach(b=>{
+  b.addEventListener("click", ()=> go(b.dataset.view));
+});
+document.querySelectorAll(".qcard").forEach(c=>{
+  c.addEventListener("click", ()=> go(c.dataset.goto));
+});
+
+function go(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  const el = document.getElementById("view-"+view);
+  if(el) el.classList.add("active");
+  document.querySelectorAll(".navbtn").forEach(b=> b.classList.toggle("active", b.dataset.view===view));
+  window.scrollTo(0,0);
+  if(view==="surah") renderSurahs("");
+  if(view==="doa") renderDoas("Semua");
+  if(view==="sholat") renderSholat();
+}
+
+/* ============================================================
+   BERANDA: salam, terakhir dibaca
+============================================================ */
+(function(){
+  const h = new Date().getHours();
+  let salam = "Assalamu'alaikum";
+  if(h>=4 && h<11) salam = "Assalamu'alaikum, Selamat Pagi";
+  else if(h>=11 && h<15) salam = "Assalamu'alaikum, Selamat Siang";
+  else if(h>=15 && h<19) salam = "Assalamu'alaikum, Selamat Sore";
+  else salam = "Assalamu'alaikum, Selamat Malam";
+  document.getElementById("greeting").textContent = salam;
+
+  const last = JSON.parse(localStorage.getItem("qh-lastread")||"null");
+  if(last){
+    const card = document.getElementById("lastReadCard");
+    const item = document.getElementById("lastReadItem");
+    card.style.display = "block";
+    item.innerHTML = `<div class="num">${last[0]}</div><div class="meta"><b>${last[2]}</b><small>${last[1]} &middot; ${last[4]} ayat &middot; ${last[5]==="M"?"Makkiyah":"Madaniyah"}</small></div>`;
+    item.addEventListener("click", ()=> openSurah(last[0]));
+  }
+})();
+
+/* ============================================================
+   SURAH LIST & DETAIL
+============================================================ */
+document.getElementById("searchSurah").addEventListener("input", e=> renderSurahs(e.target.value));
+
+function renderSurahs(q){
+  const list = document.getElementById("surahList");
+  const f = SURAH.filter(s=> s[2].toLowerCase().includes(q.toLowerCase()) || s[3].toLowerCase().includes(q.toLowerCase()));
+  list.innerHTML = f.map(s=>`
+    <div class="list-item" onclick="openSurah(${s[0]})">
+      <div class="num">${s[0]}</div>
+      <div class="meta">
+        <b>${s[2]} <span class="badge">${s[5]==="M"?"Makkiyah":"Madaniyah"}</span></b>
+        <small>${s[3]} &middot; ${s[4]} ayat</small>
+      </div>
+      <div class="arname">${s[1]}</div>
+    </div>`).join("");
+}
+
+async function openSurah(n){
+  const s = SURAH.find(x=>x[0]===n);
+  localStorage.setItem("qh-lastread", JSON.stringify(s));
+  go("surah-detail");
+  document.getElementById("detailHead").innerHTML = `
+    <h2 style="text-align:center;color:var(--green)">${s[1]}</h2>
+    <p style="text-align:center;font-weight:700;margin:6px 0">${s[2]}</p>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem">${s[3]} &middot; ${s[4]} ayat &middot; ${s[5]==="M"?"Makkiyah":"Madaniyah"}</p>`;
+  const audio = document.getElementById("audioSurah");
+  audio.src = `https://cdn.islamic.network/quran/audio-surah/128/${settings.reciter}/${n}.mp3`;
+  audio.load();
+  const ayatList = document.getElementById("ayatList");
+  ayatList.innerHTML = `<div class="result-empty">Memuat ayat-ayat…</div>`;
+  try{
+    const res = await fetch(`https://api.alquran.cloud/v1/surah/${n}/editions/quran-uthmani,id.indonesian`);
+    const json = await res.json();
+    const ar = json.data[0].ayahs;
+    const id = json.data[1].ayahs;
+    ayatList.innerHTML = ar.map((a,i)=>`
+      <div class="ayat">
+        <span class="anum">${a.numberInSurah}</span>
+        <div class="ar">${a.text}</div>
+        <div class="tr">${id[i].text}</div>
+      </div>`).join("");
+  }catch(err){
+    ayatList.innerHTML = `<div class="result-empty">Gagal memuat ayat. Pastikan terhubung internet, lalu coba lagi.</div>`;
+  }
+}
+
+/* ============================================================
+   DOA
+============================================================ */
+function renderDoas(cat){
+  const chips = document.getElementById("doaChips");
+  chips.innerHTML = ["Semua","Sehari-hari","Ibadah","Keluarga","Kesulitan","Perjalanan","Ilmu & Rezeki"].map(c=>
+    `<button class="chip ${c===cat?'active':''}" onclick="renderDoas('${c}')">${c}</button>`).join("");
+  const list = document.getElementById("doaList");
+  const f = cat==="Semua"? DOA : DOA.filter(d=>d.c===cat);
+  list.innerHTML = f.map((d,i)=>`
+    <div class="card doa-item">
+      <h3>${i+1}. ${d.t}</h3>
+      <div class="ar">${d.a}</div>
+      <div class="latin">${d.l}</div>
+      <div class="id">${d.i}</div>
+    </div>`).join("");
+}
+
+/* ============================================================
+   SHOLAT
+============================================================ */
+function renderSholat(){
+  document.getElementById("wudhuSteps").innerHTML = WUDHU.map((s,i)=>`
+    <div class="step"><div class="sn">${i+1}</div><div><b>${s.t}</b><p>${s.p}</p></div></div>`).join("");
+  document.getElementById("sholatSteps").innerHTML = SHOLAT_STEPS.map((s,i)=>`
+    <div class="step"><div class="sn">${i+1}</div><div><b>${s.t}</b><p>${s.p}</p></div></div>`).join("");
+  document.getElementById("sholatDoa").innerHTML = SHOLAT_DOA.map(d=>`
+    <div class="doa-item">
+      <h3>${d.t}</h3>
+      <div class="ar">${d.a}</div>
+      <div class="id">${d.i}</div>
+    </div>`).join("");
+}
+
+/* ============================================================
+   PENCARIAN GLOBAL
+============================================================ */
+document.getElementById("globalSearch").addEventListener("input", e=>{
+  const q = e.target.value.trim().toLowerCase();
+  const box = document.getElementById("searchResults");
+  if(!q){ box.innerHTML = `<div class="result-empty">Ketik kata kunci untuk mencari surah atau doa.</div>`; return; }
+  const surahHits = SURAH.filter(s=> s[2].toLowerCase().includes(q)||s[3].toLowerCase().includes(q)).slice(0,8);
+  const doaHits = DOA.filter(d=> d.t.toLowerCase().includes(q)||d.i.toLowerCase().includes(q)).slice(0,8);
+  let html = "";
+  if(surahHits.length){
+    html += `<div class="section-title">Surah</div>` + surahHits.map(s=>`
+      <div class="list-item" onclick="openSurah(${s[0]})">
+        <div class="num">${s[0]}</div>
+        <div class="meta"><b>${s[2]}</b><small>${s[3]} &middot; ${s[4]} ayat</small></div>
+      </div>`).join("");
+  }
+  if(doaHits.length){
+    html += `<div class="section-title">Doa</div>` + doaHits.map(d=>`
+      <div class="list-item" onclick="go('doa')">
+        <div class="num">D</div>
+        <div class="meta"><b>${d.t}</b><small>${d.c}</small></div>
+      </div>`).join("");
+  }
+  box.innerHTML = html || `<div class="result-empty">Tidak ditemukan hasil untuk "${e.target.value}".</div>`;
+});
+
+/* ============================================================
+   AKUN & PENGATURAN
+============================================================ */
+function saveName(){
+  const v = document.getElementById("userNameInput").value.trim();
+  if(!v) return;
+  localStorage.setItem("qh-user", v);
+  document.getElementById("userNameDisplay").textContent = v;
+  showToast("Tersimpan","Nama pengguna berhasil disimpan.");
+}
+(function(){
+  const name = localStorage.getItem("qh-user");
+  if(name){ document.getElementById("userNameDisplay").textContent = name; document.getElementById("userNameInput").value = name; }
+})();
+
+function toggleDark(){
+  settings.dark = !settings.dark;
+  saveSettings(); applySettings();
+}
+function setFont(v){ settings.font = v; saveSettings(); applySettings(); }
+function setReciter(v){ settings.reciter = v; saveSettings(); showToast("Tersimpan","Pemilihan qori murottal disimpan."); }
+function toggleAlarm(){
+  settings.alarm = !settings.alarm;
+  saveSettings();
+  if(settings.alarm && "Notification" in window && Notification.permission==="default"){
+    Notification.requestPermission();
+  }
+  applySettings();
+  showToast(settings.alarm?"Alarm aktif":"Alarm nonaktif", settings.alarm?"Pengingat waktu sholat menyala selama halaman terbuka.":"Alarm waktu sholat dimatikan.");
+}
+function applySettings(){
+  document.body.classList.toggle("dark", settings.dark);
+  document.body.dataset.font = settings.font;
+  document.getElementById("tglDark").classList.toggle("on", settings.dark);
+  document.getElementById("tglAlarm").classList.toggle("on", settings.alarm);
+  document.getElementById("fontSel").value = settings.font;
+  document.getElementById("reciterSel").value = settings.reciter;
+}
+applySettings();
+
+/* ============================================================
+   JADWAL SHOLAT + ALARM
+============================================================ */
+let prayerTimes = null;
+const DEFAULT_TIMES = {Fajr:"04:35",Dhuhr:"11:58",Asr:"15:17",Maghrib:"17:52",Isha:"19:02"};
+const NAMES = {Fajr:"Subuh",Dhuhr:"Dzuhur",Asr:"Ashar",Maghrib:"Maghrib",Isha:"Isya"};
+
+async function loadPrayerTimes(){
+  const key = "qh-pray-"+new Date().toISOString().slice(0,10);
+  const cached = localStorage.getItem(key);
+  if(cached){ prayerTimes = JSON.parse(cached); renderTimings(); startAlarm(); return; }
+  try{
+    const res = await fetch("https://api.aladhan.com/v1/timings/"+new Date().toISOString().slice(0,10)+"?latitude=-7.25747&longitude=112.75207&method=2");
+    const j = await res.json();
+    prayerTimes = {};
+    ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(k=> prayerTimes[k] = j.data.timings[k].slice(0,5));
+    localStorage.setItem(key, JSON.stringify(prayerTimes));
+  }catch(e){
+    prayerTimes = {...DEFAULT_TIMES};
+  }
+  renderTimings();
+  startAlarm();
+}
+function renderTimings(){
+  const g = document.getElementById("timingGrid");
+  g.innerHTML = Object.keys(NAMES).map(k=>`
+    <div><small>${NAMES[k]}</small><b>${prayerTimes?prayerTimes[k]:"—"}</b></div>`).join("");
+}
+function toMin(t){ const [h,m]=t.split(":").map(Number); return h*60+m; }
+function updateCountdown(){
+  if(!prayerTimes) return;
+  const now = new Date();
+  const cur = now.getHours()*60+now.getMinutes();
+  let next = null, nextName = null;
+  ["Fajr","Dhuhr","Asr","Maghrib","Isha"].forEach(k=>{
+    const m = toMin(prayerTimes[k]);
+    if(m>cur && (!next || m<next)){ next=m; nextName=NAMES[k]; }
+  });
+  const cd = document.getElementById("countdown");
+  if(next===null){
+    const f = toMin(prayerTimes.Fajr)+24*60;
+    let d = f-cur;
+    cd.textContent = `Menuju Subuh: ${Math.floor(d/60)} jam ${d%60} menit lagi`;
+  }else{
+    let d = next-cur;
+    cd.textContent = `Menuju ${nextName}: ${Math.floor(d/60)} jam ${d%60} menit lagi`;
+  }
+}
+let alertedToday = {};
+function startAlarm(){
+  setInterval(()=>{
+    if(!settings.alarm || !prayerTimes) return;
+    const now = new Date();
+    const cur = String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+    const dateStr = now.toISOString().slice(0,10);
+    Object.keys(NAMES).forEach(k=>{
+      if(prayerTimes[k]===cur && alertedToday[dateStr+k]!==true){
+        alertedToday[dateStr+k] = true;
+        adhanChime();
+        showToast("Waktu "+NAMES[k]+" telah masuk", "Sudah waktunya sholat "+NAMES[k]+". Selamat menunaikan sholat.");
+        if("Notification" in window && Notification.permission==="granted"){
+          new Notification("Qur'anul Huda", {body:"Waktu "+NAMES[k]+" telah masuk. Mari sholat."});
+        }
+      }
+    });
+  }, 30000);
+}
+function adhanChime(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    [0,0.45,0.9].forEach((t,i)=>{
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.frequency.value = i===0?523:i===1?659:784;
+      o.connect(g); g.connect(ctx.destination);
+      g.gain.setValueAtTime(0.001, ctx.currentTime+t);
+      g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime+t+0.05);
+      g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime+t+0.35);
+      o.start(ctx.currentTime+t); o.stop(ctx.currentTime+t+0.4);
+    });
+  }catch(e){}
+}
+function showToast(title,msg){
+  document.getElementById("toastTitle").textContent = title;
+  document.getElementById("toastMsg").textContent = msg;
+  document.getElementById("toast").classList.add("show");
+  setTimeout(()=> document.getElementById("toast").classList.remove("show"), 6000);
+}
+
+loadPrayerTimes();
+updateCountdown();
+setInterval(updateCountdown, 30000);
+renderSurahs("");
+renderDoas("Semua");
+</script>
+</body>
+</html>
